@@ -19,3 +19,4 @@ mono_crash.*.json
 .idea/
 .vscode/
 **/.DS_Store
+TimeToggle.sln.DotSettings.user

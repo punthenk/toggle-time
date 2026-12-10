@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bt655gb01phr0"]
+
+[ext_resource type="Script" uid="uid://cshbanbn1ntf4" path="res://Objects/FallingBlock/FallingBlock.cs" id="1_57u46"]
+[ext_resource type="Script" uid="uid://b7nup5xm8mtaj" path="res://Scripts/FreezableBody.cs" id="2_q7wb4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kkse7"]
+size = Vector2(100, 100)
+
+[node name="FallingBlock" type="RigidBody2D" unique_id=2130976837]
+position = Vector2(-1, 0)
+script = ExtResource("1_57u46")
+_lowestPosition = 600.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1568680510]
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+color = Color(0.7193891, 0.8903169, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=313254069]
+shape = SubResource("RectangleShape2D_kkse7")
+
+[node name="Freezeable" type="Node" parent="." unique_id=79222210]
+script = ExtResource("2_q7wb4")

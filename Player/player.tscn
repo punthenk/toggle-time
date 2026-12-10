@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://cspq01isis7gd"]
 
 [ext_resource type="Script" uid="uid://c7ulm3t6gll2o" path="res://Player/Scripts/PlayerMovement.cs" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://bm6nm2soy3fe7" path="res://Player/Scripts/PlayerManager.cs" id="2_4ntmi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kkse7"]
 size = Vector2(64, 64)
 
 [node name="Player" type="CharacterBody2D" unique_id=963046832]
+process_mode = 3
 script = ExtResource("1_4flbx")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1394574806]
@@ -30,3 +32,6 @@ position_smoothing_enabled = true
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
 drag_horizontal_offset = 0.5
+
+[node name="Manager" type="Node2D" parent="." unique_id=924019465]
+script = ExtResource("2_4ntmi")
