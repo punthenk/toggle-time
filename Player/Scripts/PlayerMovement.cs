@@ -4,8 +4,8 @@ public partial class PlayerMovement : CharacterBody2D
 {
     [ExportGroup("Movement")]
     [Export] public float MaxSpeed = 800.0f;
-    // [Export] public float Acceleration = 6000.0f;
-    // [Export] public float Deceleration = 10_000.0f;
+    [Export] public float Acceleration = 6000.0f;
+    [Export] public float Deceleration = 8000.0f;
 
     [ExportGroup("Jump")]
     [Export] public float JumpForce = 700.0f;
@@ -39,7 +39,11 @@ public partial class PlayerMovement : CharacterBody2D
     {
         float direction = Input.GetAxis("move_left", "move_right");
 
-        float targetSpeed = direction * MaxSpeed;
+        float targetSpeed;
+        if (direction != 0.0f)
+            targetSpeed = Mathf.MoveToward(Velocity.X, direction * MaxSpeed, Acceleration * delta);
+        else
+            targetSpeed = Mathf.MoveToward(Velocity.X, 0.0f, Deceleration * delta);
 
         // float acceleration = Mathf.IsZeroApprox(direction) ? Deceleration : Acceleration;
         // Velocity = new Vector2(Mathf.MoveToward(Velocity.X, targetSpeed, acceleration * delta), Velocity.Y);
