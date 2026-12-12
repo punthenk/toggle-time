@@ -28,10 +28,8 @@ color = Color(1, 0, 0, 1)
 shape = SubResource("RectangleShape2D_kkse7")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=312416299]
+offset = Vector2(400, 0)
 position_smoothing_enabled = true
-drag_horizontal_enabled = true
-drag_vertical_enabled = true
-drag_horizontal_offset = 0.5
 
 [node name="Manager" type="Node2D" parent="." unique_id=924019465]
 script = ExtResource("2_4ntmi")

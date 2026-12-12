@@ -19,6 +19,11 @@ public partial class PlayerMovement : CharacterBody2D
     private float _coyoteTimer;
     private float _bufferTimer;
 
+    public override void _Ready()
+    {
+        PlatformOnLeave = PlatformOnLeaveEnum.AddUpwardVelocity;
+    }
+
     public override void _PhysicsProcess(double delta)
     {
         float dt = (float)delta;
