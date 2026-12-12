@@ -6,5 +6,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Content Include="Shaders\background.gdshader" />
+    <Content Include="Shaders\pauze.gdshader" />
   </ItemGroup>
 </Project>

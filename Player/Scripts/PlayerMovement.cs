@@ -39,15 +39,16 @@ public partial class PlayerMovement : CharacterBody2D
     {
         float direction = Input.GetAxis("move_left", "move_right");
 
-        float targetSpeed;
-        if (direction != 0.0f)
-            targetSpeed = Mathf.MoveToward(Velocity.X, direction * MaxSpeed, Acceleration * delta);
-        else
-            targetSpeed = Mathf.MoveToward(Velocity.X, 0.0f, Deceleration * delta);
+        float targetSpeed = direction * MaxSpeed;
+        // if (direction != 0.0f)
+        //     targetSpeed = Mathf.MoveToward(Velocity.X, direction * MaxSpeed, Acceleration * delta);
+        // else
+        //     targetSpeed = Mathf.MoveToward(Velocity.X, 0.0f, Deceleration * delta);
 
-        // float acceleration = Mathf.IsZeroApprox(direction) ? Deceleration : Acceleration;
+        float acceleration = Mathf.IsZeroApprox(direction) ? Deceleration : Acceleration;
         // Velocity = new Vector2(Mathf.MoveToward(Velocity.X, targetSpeed, acceleration * delta), Velocity.Y);
-        Velocity = new Vector2(targetSpeed, Velocity.Y);
+        float newVelocityY = Mathf.MoveToward(Velocity.X, targetSpeed, acceleration * delta);
+        Velocity = new Vector2(newVelocityY, Velocity.Y);
     }
 
     private void HandleJump(float delta)

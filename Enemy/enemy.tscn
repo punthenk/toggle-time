@@ -7,6 +7,7 @@
 size = Vector2(64, 64)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=283774598]
+collision_layer = 2
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=159910639]
 anchors_preset = 8
@@ -35,4 +36,4 @@ offset_right = -16.0
 script = ExtResource("1_2pb1h")
 _bulletScene = ExtResource("2_px1sc")
 _tripDurationMs = 1000.0
-_fireIntervalMs = 700.0
+_fireIntervalMs = 1200.0

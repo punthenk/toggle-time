@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cwrobqh4io033"]
+
+[ext_resource type="Shader" uid="uid://j4jx47e6m68t" path="res://Shaders/pauze.gdshader" id="1_db8cj"]
+[ext_resource type="Script" uid="uid://wfby2dkyloht" path="res://Scripts/EditorOnlyBackground.cs" id="2_doycr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kkse7"]
+shader = ExtResource("1_db8cj")
+shader_parameter/scanline_strength = 0.18
+shader_parameter/noise_strength = 0.035
+shader_parameter/distortion = 0.003
+shader_parameter/darken = 0.18
+shader_parameter/flicker_strength = 0.015
+
+[node name="PauzeOverlay" type="CanvasLayer" unique_id=1138529854]
+layer = 10
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=226121850]
+material = SubResource("ShaderMaterial_kkse7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_doycr")

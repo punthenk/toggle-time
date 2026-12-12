@@ -10,7 +10,7 @@ public partial class Spawner : Node2D
     private float _timer = 0;
     private bool _hasSpawnedFirst = false;
 
-    public override void _Process(double delta)
+    public override void _PhysicsProcess(double delta)
     {
         if (!_hasSpawnedFirst && _waitBeforeFirstSpawnMs != 0)
         {
@@ -31,8 +31,9 @@ public partial class Spawner : Node2D
         if (_timer >= _spawnIntervalMs)
         {
             var newObject = _scene.Instantiate<Node2D>();
-            GetTree().Root.AddChild(newObject);
+            GetTree().CurrentScene.AddChild(newObject);
             newObject.GlobalPosition = _spawnPosition.GlobalPosition;
+            newObject.ResetPhysicsInterpolation();
             _timer = 0;
         }
 

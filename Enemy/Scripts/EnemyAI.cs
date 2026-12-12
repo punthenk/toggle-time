@@ -68,6 +68,7 @@ public partial class EnemyAI : Node
 		var bullet = _bulletScene.Instantiate<Bullet>();
 		GetTree().CurrentScene.AddChild(bullet);
 		bullet.GlobalPosition = _body.GlobalPosition;
+		bullet.ResetPhysicsInterpolation();
 		bullet.Direction = _shootDirection.Normalized();
 	}
 }
