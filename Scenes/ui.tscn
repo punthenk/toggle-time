@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dx3qoxjm2p60f"]
+
+[ext_resource type="Script" uid="uid://bqexct7b3otdt" path="res://Scripts/UI.cs" id="1_m78vo"]
+[ext_resource type="Texture2D" uid="uid://cffpcebx2utax" path="res://Sprites/play.png" id="1_q7pk6"]
+[ext_resource type="Script" uid="uid://dhkc5kw4hr1e" path="res://Scripts/PauseIcon.cs" id="2_m78vo"]
+[ext_resource type="Texture2D" uid="uid://bmsimnu80ihbb" path="res://Sprites/pause.png" id="3_smcll"]
+[ext_resource type="PackedScene" uid="uid://bwpg3edemt1aw" path="res://Scenes/background.tscn" id="4_ryf15"]
+[ext_resource type="PackedScene" uid="uid://cwrobqh4io033" path="res://Scenes/pauze_overlay.tscn" id="5_mmixe"]
+
+[node name="UI" type="Control" unique_id=306040738 node_paths=PackedStringArray("_pauseOverlay", "_pauseIconButton")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m78vo")
+_pauseOverlay = NodePath("PauzeOverlay")
+_pauseIconButton = NodePath("PlayPauseIcon/TextureButton")
+
+[node name="PlayPauseIcon" type="CanvasLayer" parent="." unique_id=2011960995]
+
+[node name="TextureButton" type="TextureButton" parent="PlayPauseIcon" unique_id=1060194392]
+anchors_preset = -1
+anchor_right = 0.016666668
+anchor_bottom = 0.02962963
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture_normal = ExtResource("1_q7pk6")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("2_m78vo")
+_playIcon = ExtResource("1_q7pk6")
+_pauseIcon = ExtResource("3_smcll")
+metadata/_edit_use_anchors_ = true
+
+[node name="Background" parent="." unique_id=1251737915 instance=ExtResource("4_ryf15")]
+
+[node name="PauzeOverlay" parent="." unique_id=1138529854 instance=ExtResource("5_mmixe")]

@@ -4,9 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://clnwskiom5q0a" path="res://rectangle-64.jpg" id="2_xfk5q"]
 [ext_resource type="PackedScene" uid="uid://bt655gb01phr0" path="res://Objects/FallingBlock/falling_block.tscn" id="3_xfk5q"]
 [ext_resource type="Script" uid="uid://cia5a6amhsctf" path="res://Scripts/Spawner.cs" id="4_7p6j4"]
-[ext_resource type="PackedScene" uid="uid://bwpg3edemt1aw" path="res://Scenes/background.tscn" id="5_6444e"]
 [ext_resource type="Script" uid="uid://kvdiv1uu4yqs" path="res://Scripts/GameManager.cs" id="6_evi0p"]
 [ext_resource type="Script" uid="uid://c5wdy41tkgwm7" path="res://Scripts/LevelExit.cs" id="7_lsmp6"]
+[ext_resource type="PackedScene" uid="uid://dx3qoxjm2p60f" path="res://Scenes/ui.tscn" id="8_wrinw"]
 [ext_resource type="PackedScene" uid="uid://dgywgqvn6dq4u" path="res://Scenes/level_2.tscn" id="8_xrdnt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7p6j4"]
@@ -61,13 +61,12 @@ _waitBeforeFirstSpawnMs = 300.0
 
 [node name="Marker2D" type="Marker2D" parent="Spawner3" unique_id=1846108228]
 
-[node name="Background" parent="." unique_id=1251737915 instance=ExtResource("5_6444e")]
-
-[node name="GameManager" type="Node" parent="." unique_id=358242233 node_paths=PackedStringArray("_player")]
+[node name="GameManager" type="Node" parent="." unique_id=358242233 node_paths=PackedStringArray("_player", "_ui")]
 process_mode = 3
 script = ExtResource("6_evi0p")
 _player = NodePath("../Player")
 _lowestYPos = 600.0
+_ui = NodePath("../UI")
 metadata/_custom_type_script = "uid://kvdiv1uu4yqs"
 
 [node name="Label" type="Label" parent="." unique_id=1663026903]
@@ -86,3 +85,5 @@ _nextLevel = ExtResource("8_xrdnt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1110475950]
 shape = SubResource("RectangleShape2D_kkse7")
+
+[node name="UI" parent="." unique_id=306040738 instance=ExtResource("8_wrinw")]
