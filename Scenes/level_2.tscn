@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://cspq01isis7gd" path="res://Player/player.tscn" id="1_cggpd"]
 [ext_resource type="Texture2D" uid="uid://clnwskiom5q0a" path="res://rectangle-64.jpg" id="2_055b2"]
 [ext_resource type="PackedScene" uid="uid://dx3qoxjm2p60f" path="res://Scenes/ui.tscn" id="5_v36qu"]
+[ext_resource type="Script" uid="uid://c5wdy41tkgwm7" path="res://Scripts/LevelExit.cs" id="6_cggpd"]
 [ext_resource type="Script" uid="uid://kvdiv1uu4yqs" path="res://Scripts/GameManager.cs" id="6_t7v2y"]
+[ext_resource type="PackedScene" uid="uid://bpw4apajhdwd0" path="res://Scenes/level_3.tscn" id="7_2mgoq"]
 [ext_resource type="PackedScene" uid="uid://cs8hggl55l2wc" path="res://Enemy/enemy.tscn" id="7_055b2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7p6j4"]
@@ -16,6 +18,9 @@ texture_region_size = Vector2i(64, 64)
 tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_7p6j4")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_055b2"]
+size = Vector2(128, 480)
 
 [node name="Level1" type="Node2D" unique_id=1061843837 groups=["enemy"]]
 
@@ -45,3 +50,15 @@ text = "2"
 position = Vector2(960, -256)
 
 [node name="UI" parent="." unique_id=306040738 instance=ExtResource("5_v36qu")]
+
+[node name="Enemy2" parent="." unique_id=2089605273 instance=ExtResource("7_055b2")]
+position = Vector2(4400, -176)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1075710513]
+process_mode = 3
+position = Vector2(5224, -248)
+script = ExtResource("6_cggpd")
+_nextLevel = ExtResource("7_2mgoq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1265179554]
+shape = SubResource("RectangleShape2D_055b2")

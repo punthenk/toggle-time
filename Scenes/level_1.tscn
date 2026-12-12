@@ -61,11 +61,9 @@ _waitBeforeFirstSpawnMs = 300.0
 
 [node name="Marker2D" type="Marker2D" parent="Spawner3" unique_id=1846108228]
 
-[node name="GameManager" type="Node" parent="." unique_id=358242233 node_paths=PackedStringArray("_player", "_ui")]
+[node name="GameManager" type="Node" parent="." unique_id=358242233 node_paths=PackedStringArray("_ui")]
 process_mode = 3
 script = ExtResource("6_evi0p")
-_player = NodePath("../Player")
-_lowestYPos = 600.0
 _ui = NodePath("../UI")
 metadata/_custom_type_script = "uid://kvdiv1uu4yqs"
 
@@ -76,6 +74,14 @@ offset_right = -64.0
 offset_bottom = -211.0
 theme_override_font_sizes/font_size = 150
 text = "1"
+
+[node name="Label2" type="Label" parent="." unique_id=844232647]
+offset_left = -528.0
+offset_top = -80.0
+offset_right = -111.0
+offset_bottom = 125.0
+theme_override_font_sizes/font_size = 75
+text = "Tab or RMB"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=328776373]
 process_mode = 3

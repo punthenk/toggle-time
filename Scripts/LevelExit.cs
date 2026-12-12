@@ -23,6 +23,9 @@ public partial class LevelExit : Area2D
 
     private void LoadNext()
     {
+        if (_nextLevel == null)
+            GetTree().CallDeferred("quit");
+
         GetTree().ChangeSceneToPacked(_nextLevel);
     }
 }
