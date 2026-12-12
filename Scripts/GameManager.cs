@@ -3,8 +3,11 @@ using Godot;
 [GlobalClass]
 public partial class GameManager : Node
 {
-    [Export] private PlayerMovement _player;
-    [Export] private float _lowestYPos;
+    public static event System.Action RestartRequested;
+    public static void RequestRestart() => RestartRequested?.Invoke();
+    public override void _EnterTree() => RestartRequested += Restart;
+    public override void _ExitTree() => RestartRequested -= Restart;
+
 
     [ExportSubgroup("UI")]
     [Export] private UI _ui; // not nice I know
@@ -12,21 +15,12 @@ public partial class GameManager : Node
     private const string TIME_TOGGLE_ACTION = "time_toggle";
     private bool _switching;
 
+    public static bool IsPaused { get; private set; } = false;
+
     public override void _Process(double delta)
     {
         if (Input.IsActionJustPressed(TIME_TOGGLE_ACTION))
             ToggleTimeStop();
-
-
-        // when player is too low (probably because he fell) restart the level.
-        if (_player.GlobalPosition.Y >= _lowestYPos)
-        {
-            // if game mode is paused unpause when restarting level
-            if (GetTree().Paused)
-                ToggleTimeStop();
-
-            GetTree().ReloadCurrentScene();
-        }
     }
 
     private async void ToggleTimeStop()
@@ -38,6 +32,7 @@ public partial class GameManager : Node
 
         if (!GetTree().Paused)
         {
+            IsPaused = true;
             GetTree().CallGroup("freezable", "FreezeNow");
 
             // laat de physics server het bevroren blok eerst synchroniseren
@@ -49,11 +44,21 @@ public partial class GameManager : Node
         }
         else
         {
+            IsPaused = false;
             _ui.Play();
             GetTree().Paused = false;
             GetTree().CallGroup("freezable", "Unfreeze");
         }
 
         _switching = false;
+    }
+
+    private void Restart()
+    {
+        // if game mode is paused unpause when restarting level
+        if (GetTree().Paused)
+            ToggleTimeStop();
+
+        GetTree().CallDeferred("reload_current_scene");
     }
 }
