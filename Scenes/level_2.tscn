@@ -54,11 +54,13 @@ position = Vector2(960, -256)
 [node name="Enemy2" parent="." unique_id=2089605273 instance=ExtResource("7_055b2")]
 position = Vector2(4400, -176)
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1075710513]
+[node name="Area2D" type="Area2D" parent="." unique_id=1075710513 node_paths=PackedStringArray("_shape", "_player")]
 process_mode = 3
 position = Vector2(5224, -248)
 script = ExtResource("6_cggpd")
 _nextLevel = ExtResource("7_2mgoq")
+_shape = NodePath("CollisionShape2D")
+_player = NodePath("../Player")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1265179554]
 shape = SubResource("RectangleShape2D_055b2")

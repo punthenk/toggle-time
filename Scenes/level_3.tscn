@@ -9,9 +9,6 @@
 [ext_resource type="Script" uid="uid://c5wdy41tkgwm7" path="res://Scripts/LevelExit.cs" id="6_jtv8s"]
 [ext_resource type="PackedScene" uid="uid://bt655gb01phr0" path="res://Objects/FallingBlock/falling_block.tscn" id="6_l4wr6"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_055b2"]
-size = Vector2(128, 480)
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7p6j4"]
 texture = ExtResource("2_53xsp")
 texture_region_size = Vector2i(64, 64)
@@ -23,15 +20,10 @@ tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_7p6j4")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_055b2"]
+size = Vector2(128, 480)
+
 [node name="Level1" type="Node2D" unique_id=1061843837 groups=["enemy"]]
-
-[node name="Area2D" type="Area2D" parent="." unique_id=1075710513]
-process_mode = 3
-position = Vector2(6000, -248)
-script = ExtResource("6_jtv8s")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1265179554]
-shape = SubResource("RectangleShape2D_055b2")
 
 [node name="Player" parent="." unique_id=963046832 instance=ExtResource("1_qf6rc")]
 position = Vector2(-184, -40)
@@ -90,3 +82,13 @@ _waitBeforeFirstSpawnMs = 300.0
 
 [node name="Enemy2" parent="." unique_id=2089605273 instance=ExtResource("4_l4wr6")]
 position = Vector2(5120, -256)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1075710513 node_paths=PackedStringArray("_shape", "_player")]
+process_mode = 3
+position = Vector2(6000, -248)
+script = ExtResource("6_jtv8s")
+_shape = NodePath("CollisionShape2D")
+_player = NodePath("../Player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1265179554]
+shape = SubResource("RectangleShape2D_055b2")

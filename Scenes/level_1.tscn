@@ -82,14 +82,18 @@ offset_right = -111.0
 offset_bottom = 125.0
 theme_override_font_sizes/font_size = 75
 text = "Tab or RMB"
+metadata/_edit_use_anchors_ = true
 
-[node name="Area2D" type="Area2D" parent="." unique_id=328776373]
+[node name="Area2D" type="Area2D" parent="." unique_id=328776373 node_paths=PackedStringArray("_shape", "_player")]
 process_mode = 3
 position = Vector2(5248, -240)
 script = ExtResource("7_lsmp6")
 _nextLevel = ExtResource("8_xrdnt")
+_shape = NodePath("CollisionShape2D")
+_player = NodePath("../Player")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1110475950]
 shape = SubResource("RectangleShape2D_kkse7")
 
 [node name="UI" parent="." unique_id=306040738 instance=ExtResource("8_wrinw")]
+metadata/_edit_use_anchors_ = true
