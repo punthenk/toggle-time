@@ -5,7 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://cwrobqh4io033" path="res://Scenes/pauze_overlay.tscn" id="4_cggpd"]
 [ext_resource type="PackedScene" uid="uid://bwpg3edemt1aw" path="res://Scenes/background.tscn" id="5_42uki"]
 [ext_resource type="Script" uid="uid://kvdiv1uu4yqs" path="res://Scripts/GameManager.cs" id="6_t7v2y"]
+[ext_resource type="Texture2D" uid="uid://cffpcebx2utax" path="res://Sprites/play.png" id="7_2mgoq"]
 [ext_resource type="PackedScene" uid="uid://cs8hggl55l2wc" path="res://Enemy/enemy.tscn" id="7_055b2"]
+[ext_resource type="Script" uid="uid://dhkc5kw4hr1e" path="res://Scripts/PauseIcon.cs" id="7_uhnj4"]
+[ext_resource type="Texture2D" uid="uid://bmsimnu80ihbb" path="res://Sprites/pause.png" id="9_42uki"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7p6j4"]
 texture = ExtResource("2_055b2")
@@ -33,12 +36,13 @@ tile_set = SubResource("TileSet_cnnkr")
 [node name="PauzeOverlay" parent="." unique_id=1138529854 instance=ExtResource("4_cggpd")]
 visible = false
 
-[node name="GameManager" type="Node" parent="." unique_id=358242233 node_paths=PackedStringArray("_player", "_pauseOverlay")]
+[node name="GameManager" type="Node" parent="." unique_id=358242233 node_paths=PackedStringArray("_player", "_pauseOverlay", "_pauseIcon")]
 process_mode = 3
 script = ExtResource("6_t7v2y")
 _player = NodePath("../Player")
 _lowestYPos = 600.0
 _pauseOverlay = NodePath("../PauzeOverlay")
+_pauseIcon = NodePath("../PlayPauseIcon/TextureButton")
 metadata/_custom_type_script = "uid://kvdiv1uu4yqs"
 
 [node name="Label" type="Label" parent="." unique_id=1663026903]
@@ -51,3 +55,21 @@ text = "2"
 
 [node name="Enemy" parent="." unique_id=283774598 instance=ExtResource("7_055b2")]
 position = Vector2(960, -256)
+
+[node name="PlayPauseIcon" type="CanvasLayer" parent="." unique_id=839797066]
+
+[node name="TextureButton" type="TextureButton" parent="PlayPauseIcon" unique_id=1994497314]
+anchors_preset = -1
+anchor_right = 0.016666668
+anchor_bottom = 0.02962963
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture_normal = ExtResource("7_2mgoq")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("7_uhnj4")
+_playIcon = ExtResource("7_2mgoq")
+_pauseIcon = ExtResource("9_42uki")
+metadata/_edit_use_anchors_ = true

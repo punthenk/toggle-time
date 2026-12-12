@@ -7,6 +7,7 @@ public partial class GameManager : Node
     [Export] private float _lowestYPos;
 
     [Export] private CanvasLayer _pauseOverlay;
+    [Export] private PauseIcon _pauseIcon;
 
     private const string TIME_TOGGLE_ACTION = "time_toggle";
     private bool _switching;
@@ -43,11 +44,13 @@ public partial class GameManager : Node
             await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
             await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
 
+            _pauseIcon.UpdateIcon(isPaused: false);
             _pauseOverlay.Visible = true;
             GetTree().Paused = true;
         }
         else
         {
+            _pauseIcon.UpdateIcon(isPaused: true);
             _pauseOverlay.Visible = false;
             GetTree().Paused = false;
             GetTree().CallGroup("freezable", "Unfreeze");
